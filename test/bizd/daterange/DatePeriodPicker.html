@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>bizd.daterange — DatePeriodPicker demo</title>
+    <!-- `npm start` serves this page with the library sources -->
+    <script id="sap-ui-bootstrap"
+        src="../../../resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-libs="sap.m"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"></script>
+    <script>
+        sap.ui.require(["sap/ui/core/mvc/XMLView"], function (XMLView) {
+            XMLView.create({
+                definition:
+                    '<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:dr="bizd.daterange">' +
+                    '  <m:VBox class="sapUiMediumMargin" width="28rem">' +
+                    '    <m:Label text="Date" design="Bold" labelFor="datePicker"/>' +
+                    '    <dr:DatePeriodPicker id="datePicker" initialPreset="THISMONTH"/>' +
+                    '    <m:Label text="With chips, dd/MM/yyyy" design="Bold" class="sapUiSmallMarginTop"/>' +
+                    '    <dr:DatePeriodPicker showChips="true" pattern="dd/MM/yyyy"/>' +
+                    '    <m:Text id="out" class="sapUiSmallMarginTop"/>' +
+                    '  </m:VBox>' +
+                    '</mvc:View>'
+            }).then(function (oView) {
+                var oPicker = oView.byId("datePicker");
+                var fnShow = function () {
+                    oView.byId("out").setText("getISORange(): " + JSON.stringify(oPicker.getISORange()));
+                };
+                oPicker.attachChange(fnShow);
+                fnShow();
+                oView.placeAt("content");
+            });
+        });
+    </script>
+</head>
+<body class="sapUiBody">
+    <div id="content"></div>
+</body>
+</html>

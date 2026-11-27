@@ -1,0 +1,61 @@
+{
+  "_version": "1.21.0",
+  "sap.app": {
+    "id": "bizd.daterange",
+    "type": "library",
+    "embeds": [],
+    "i18n": {
+      "bundleUrl": "messagebundle.properties",
+      "supportedLocales": [
+        ""
+      ],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "SAPUI5 date / period picker (DatePeriodPicker)",
+    "description": "SAPUI5 date / period picker (DatePeriodPicker)",
+    "resources": "resources.json",
+    "offline": true
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "supportedThemes": [
+      "sap_horizon"
+    ]
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.124",
+      "libs": {
+        "sap.ui.core": {
+          "minVersion": "1.124.0"
+        },
+        "sap.m": {
+          "minVersion": "1.124.0"
+        },
+        "sap.ui.unified": {
+          "minVersion": "1.124.0"
+        }
+      }
+    },
+    "library": {
+      "i18n": {
+        "bundleUrl": "messagebundle.properties",
+        "supportedLocales": [
+          ""
+        ],
+        "fallbackLocale": ""
+      },
+      "content": {
+        "controls": [
+          "bizd.daterange.DatePeriodPicker"
+        ],
+        "elements": [],
+        "types": [],
+        "interfaces": []
+      }
+    }
+  }
+}

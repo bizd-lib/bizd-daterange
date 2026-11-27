@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<library xmlns="http://www.sap.com/sap.ui.library.xsd">
+
+    <name>bizd.daterange</name>
+    <vendor>Bizdimension Co., Ltd.</vendor>
+    <version>${version}</version>
+
+    <documentation>SAPUI5 date / period picker (DatePeriodPicker)</documentation>
+
+    <dependencies>
+        <dependency>
+            <libraryName>sap.ui.core</libraryName>
+        </dependency>
+        <dependency>
+            <libraryName>sap.m</libraryName>
+        </dependency>
+        <dependency>
+            <libraryName>sap.ui.unified</libraryName>
+        </dependency>
+    </dependencies>
+
+    <appData>
+        <manifest xmlns="http://www.sap.com/ui5/buildext/manifest">
+            <i18n>messagebundle.properties</i18n>
+        </manifest>
+    </appData>
+
+</library>
