@@ -28,7 +28,7 @@ sap.ui.define([
     var thisLib = Lib.init({
         apiVersion: 2,
         name: "bizd.daterange",
-        version: "1.0.0",
+        version: "1.1.0",
         dependencies: ["sap.ui.core", "sap.m", "sap.ui.unified"],
         types: [],
         interfaces: [],

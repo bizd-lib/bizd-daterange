@@ -1,2 +1,2 @@
-sap.ui.define(["sap/ui/core/Lib","sap/ui/core/library","sap/m/library","sap/ui/unified/library"],function(e){"use strict";var i=e.init({apiVersion:2,name:"bizd.daterange",version:"1.0.0",dependencies:["sap.ui.core","sap.m","sap.ui.unified"],types:[],interfaces:[],controls:["bizd.daterange.DatePeriodPicker"],elements:[]});return i});
+sap.ui.define(["sap/ui/core/Lib","sap/ui/core/library","sap/m/library","sap/ui/unified/library"],function(e){"use strict";var i=e.init({apiVersion:2,name:"bizd.daterange",version:"1.1.0",dependencies:["sap.ui.core","sap.m","sap.ui.unified"],types:[],interfaces:[],controls:["bizd.daterange.DatePeriodPicker"],elements:[]});return i});
 //# sourceMappingURL=library.js.map

@@ -17,7 +17,7 @@
                     '<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:dr="bizd.daterange">' +
                     '  <m:VBox class="sapUiMediumMargin" width="28rem">' +
                     '    <m:Label text="Date" design="Bold" labelFor="datePicker"/>' +
-                    '    <dr:DatePeriodPicker id="datePicker" initialPreset="THISMONTH"/>' +
+                    '    <dr:DatePeriodPicker id="datePicker" initialPreset="THISMONTH" displayFormat="dd, MMM yyyy"/>' +
                     '    <m:Label text="With chips, dd/MM/yyyy" design="Bold" class="sapUiSmallMarginTop"/>' +
                     '    <dr:DatePeriodPicker showChips="true" pattern="dd/MM/yyyy"/>' +
                     '    <m:Text id="out" class="sapUiSmallMarginTop"/>' +
@@ -26,7 +26,7 @@
             }).then(function (oView) {
                 var oPicker = oView.byId("datePicker");
                 var fnShow = function () {
-                    oView.byId("out").setText("getISORange(): " + JSON.stringify(oPicker.getISORange()));
+                    oView.byId("out").setText("getRange(): " + JSON.stringify(oPicker.getRange()));
                 };
                 oPicker.attachChange(fnShow);
                 fnShow();

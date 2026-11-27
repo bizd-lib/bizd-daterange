@@ -11,10 +11,12 @@
  *
  *     sap.ui.require(["bizd/daterange/DatePeriodPickerEngine"], function (Engine) {
  *         var oEngine = Engine.create({ input: oInput, chips: oHBox, change: fnChange });
- *         oEngine.getRange();   // { from: "11/01/2026", to: "11/30/2026" }
+ *         oEngine.getRange();   // { from: "2026-11-01", to: "2026-11-30" }
  *     });
  *
- * Options: input (required), chips, presets, chipPresets, pattern, placeholder,
+ * Options: input (required), chips, presets, chipPresets, placeholder,
+ *          displayFormat (field text, default "MM/dd/yyyy"; `pattern` is the older name),
+ *          valueFormat (getRange() output, default "yyyy-MM-dd"),
  *          value ({ preset } or { from, to }), change(fn)
  * Methods: getValue, getRange, getISORange, isEmpty, setPreset, setRange, clear, open, destroy
  */
@@ -79,7 +81,13 @@ sap.ui.define([
             this._oInput   = mOptions.input;
             this._oChips   = mOptions.chips || null;
             this._fnChange = mOptions.change || null;
-            this._oFormat  = DateFormat.getDateInstance({ pattern: mOptions.pattern || "MM/dd/yyyy" });
+            // displayFormat: what the field shows. valueFormat: what getRange() returns.
+            this._oFormat      = DateFormat.getDateInstance({
+                pattern: mOptions.displayFormat || mOptions.pattern || "MM/dd/yyyy"
+            });
+            this._oValueFormat = DateFormat.getDateInstance({
+                pattern: mOptions.valueFormat || "yyyy-MM-dd"
+            });
 
             var aPresetKeys = mOptions.presets || PRESET_KEYS;
             this._aChipKeys = mOptions.chipPresets || DEFAULT_CHIPS;
@@ -109,8 +117,10 @@ sap.ui.define([
             return Object.assign({}, this._oValue);
         },
 
+        // Formatted with valueFormat (default "yyyy-MM-dd")
         getRange: function () {
-            return { from: this._fmt(this._oValue.from), to: this._fmt(this._oValue.to) };
+            var v = this._oValue, f = this._oValueFormat;
+            return { from: v.from ? f.format(v.from) : "", to: v.to ? f.format(v.to) : "" };
         },
 
         getISORange: function () {

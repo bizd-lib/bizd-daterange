@@ -20,13 +20,13 @@ In the app's UI5 bootstrap (`index.html`), add `bizd.daterange` to `resourceroot
     data-sap-ui-theme="sap_horizon"
     data-sap-ui-resourceroots='{
         "my.app": "./",
-        "bizd.daterange": "https://cdn.jsdelivr.net/gh/vanna96/bizd-daterange@1.0.0/dist/resources/bizd/daterange"
+        "bizd.daterange": "https://cdn.jsdelivr.net/gh/vanna96/bizd-daterange@1.1.0/dist/resources/bizd/daterange"
     }'
     ...></script>
 ```
 
 The library loads its own JS, CSS and texts from there; no extra `<script>` or `<link>`
-tags. Keep the version in the URL (`@1.0.0` = the git tag) so an update never changes an app
+tags. Keep the version in the URL (`@1.1.0` = the git tag) so an update never changes an app
 until you change the URL.
 
 > `manifest.json` → `sap.ui5.resourceRoots` only accepts **relative** paths, so an online
@@ -46,8 +46,8 @@ until you change the URL.
 ```js
 var oPicker = this.byId("datePicker");
 
-oPicker.getRange();     // { from: "11/01/2026", to: "11/30/2026" }   ("" / "" when empty)
-oPicker.getISORange();  // { from: "2026-11-01", to: "2026-11-30" }   (for $filter / APIs)
+oPicker.getRange();     // { from: "2026-11-01", to: "2026-11-30" }   in valueFormat ("" / "" when empty)
+oPicker.getISORange();  // { from: "2026-11-01", to: "2026-11-30" }   always yyyy-MM-dd
 oPicker.isEmpty();      // true → no date chosen (= don't filter by date)
 oPicker.getValue();     // { preset: "THISMONTH", from: Date, to: Date, text: "This Month (…)" }
 
@@ -90,7 +90,9 @@ onDateChange: function (oEvent) {
 | `width`         | CSSSize  | `100%`               | |
 | `initialPreset` | string   | —                    | Applied on creation, e.g. `THISMONTH`. No `change` event. |
 | `presets`       | string[] | all                  | Presets in the popup. XML: `presets="TODAY,THISWEEK,THISMONTH"` |
-| `pattern`       | string   | `MM/dd/yyyy`         | Date display format (also used by `getRange()`). |
+| `displayFormat` | string   | `MM/dd/yyyy`         | Format shown in the field. |
+| `valueFormat`   | string   | `yyyy-MM-dd`         | Format returned by `getRange()`, e.g. `MM/dd/yyyy`. |
+| `pattern`       | string   | `MM/dd/yyyy`         | Older name for `displayFormat` (1.0.0); still works. |
 | `placeholder`   | string   | "Any date — pick a period or a date" | |
 | `showChips`     | boolean  | `false`              | Quick chips under the field. |
 | `chipPresets`   | string[] | Today, This Week, This Month, Last Month, This Year | With `showChips="true"`. |
@@ -102,7 +104,12 @@ onDateChange: function (oEvent) {
 <dr:DatePeriodPicker id="postingDate"
     initialPreset="THISMONTH"
     presets="TODAY,THISWEEK,THISMONTH,LASTMONTH,THISYEAR"
-    pattern="dd/MM/yyyy"/>
+    displayFormat="dd/MM/yyyy"/>
+
+<!-- Show "10, Jan 2026"; getRange() returns 01/10/2026 -->
+<dr:DatePeriodPicker id="docDate"
+    displayFormat="dd, MMM yyyy"
+    valueFormat="MM/dd/yyyy"/>
 ```
 
 Helpers: `DatePeriodPicker.resolvePreset("LASTMONTH")` → `{ from: Date, to: Date }`,
@@ -113,6 +120,14 @@ Helpers: `DatePeriodPicker.resolvePreset("LASTMONTH")` → `{ from: Date, to: Da
 SAPUI5 / OpenUI5 **1.120+** with `sap.m` and `sap.ui.unified`, theme **sap_horizon**.
 
 ---
+
+## Changelog
+
+- **1.1.0**: `displayFormat` and `valueFormat` properties (like `sap.m.DatePicker`).
+  `pattern` still works as the older name for `displayFormat`.
+  **Changed:** `getRange()` now returns `valueFormat`, default `yyyy-MM-dd`
+  (1.0.0 returned the display format). Set `valueFormat="MM/dd/yyyy"` to keep the old output.
+- **1.0.0**: first release.
 
 ## Develop and release (maintainers)
 

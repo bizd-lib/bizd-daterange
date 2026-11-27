@@ -11,7 +11,7 @@
  *       <dr:DatePeriodPicker id="datePicker"/>
  *
  *   var oPicker = this.byId("datePicker");
- *   oPicker.getRange();      // { from: "11/01/2026", to: "11/30/2026" }  ("" when empty)
+ *   oPicker.getRange();      // { from: "2026-11-01", to: "2026-11-30" }  in valueFormat ("" when empty)
  *   oPicker.getISORange();   // { from: "2026-11-01", to: "2026-11-30" }
  *   oPicker.isEmpty();       // true → no date filter
  *   oPicker.clear(); oPicker.setPreset("LASTMONTH"); oPicker.setRange(oFrom, oTo); oPicker.open();
@@ -26,7 +26,10 @@
  *   width          CSSSize   default "100%"
  *   initialPreset  string    preset applied on creation, e.g. "THISMONTH" (no change event)
  *   presets        string[]  presets offered in the popup, default all (DatePeriodPicker.PRESET_KEYS)
- *   pattern        string    display format, default "MM/dd/yyyy"
+ *   displayFormat  string    format shown in the field, default "MM/dd/yyyy"
+ *   valueFormat    string    format returned by getRange(), default "yyyy-MM-dd"
+ *                            e.g. displayFormat="dd, MMM yyyy" valueFormat="MM/dd/yyyy"
+ *   pattern        string    older name for displayFormat (still works)
  *   placeholder    string    default "Any date — pick a period or a date"
  *   showChips      boolean   default false — quick chips under the field
  *   chipPresets    string[]  chips shown when showChips="true"
@@ -51,6 +54,8 @@ sap.ui.define([
                 width:         { type: "sap.ui.core.CSSSize", defaultValue: "100%" },
                 initialPreset: { type: "string",   defaultValue: "" },
                 presets:       { type: "string[]", defaultValue: null },
+                displayFormat: { type: "string",   defaultValue: "" },
+                valueFormat:   { type: "string",   defaultValue: "yyyy-MM-dd" },
                 pattern:       { type: "string",   defaultValue: "MM/dd/yyyy" },
                 placeholder:   { type: "string",   defaultValue: "" },
                 showChips:     { type: "boolean",  defaultValue: false },
@@ -113,7 +118,7 @@ sap.ui.define([
         // ── Public API ────────────────────────────────────────────────────────
         /** @returns {{preset: string, from: Date|null, to: Date|null, text: string}} */
         getValue:    function () { return this._getEngine().getValue(); },
-        /** @returns {{from: string, to: string}} formatted with `pattern`, "" when empty */
+        /** @returns {{from: string, to: string}} formatted with valueFormat (default "yyyy-MM-dd"), "" when empty */
         getRange:    function () { return this._getEngine().getRange(); },
         /** @returns {{from: string, to: string}} as "yyyy-MM-dd", "" when empty */
         getISORange: function () { return this._getEngine().getISORange(); },
@@ -126,7 +131,9 @@ sap.ui.define([
 
         // ── Settings that shape the popup / chips: rebuild, keep the current date ──
         setPresets:     function (a) { return this._setAndRebuild("presets", a); },
-        setPattern:     function (s) { return this._setAndRebuild("pattern", s); },
+        setPattern:       function (s) { return this._setAndRebuild("pattern", s); },
+        setDisplayFormat: function (s) { return this._setAndRebuild("displayFormat", s); },
+        setValueFormat:   function (s) { return this._setAndRebuild("valueFormat", s); },
         setShowChips:   function (b) { return this._setAndRebuild("showChips", !!b); },
         setChipPresets: function (a) { return this._setAndRebuild("chipPresets", a); },
         setPlaceholder: function (s) {
@@ -167,7 +174,9 @@ sap.ui.define([
                 chips:       this.getShowChips() ? this.getAggregation("_chips") : null,
                 presets:     this.getPresets() || undefined,
                 chipPresets: this.getChipPresets() || undefined,
-                pattern:     this.getPattern(),
+                pattern:       this.getPattern(),
+                displayFormat: this.getDisplayFormat() || undefined,
+                valueFormat:   this.getValueFormat() || undefined,
                 placeholder: this.getPlaceholder() || undefined,
                 value:       oInitial,
                 change:      function (oValue) { this.fireChange(oValue); }.bind(this)
