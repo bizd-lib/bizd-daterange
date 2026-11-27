@@ -20,13 +20,13 @@ In the app's UI5 bootstrap (`index.html`), add `bizd.daterange` to `resourceroot
     data-sap-ui-theme="sap_horizon"
     data-sap-ui-resourceroots='{
         "my.app": "./",
-        "bizd.daterange": "https://cdn.jsdelivr.net/gh/vanna96/bizd-daterange@1.1.0/dist/resources/bizd/daterange"
+        "bizd.daterange": "https://cdn.jsdelivr.net/gh/vanna96/bizd-daterange@1.1.1/dist/resources/bizd/daterange"
     }'
     ...></script>
 ```
 
 The library loads its own JS, CSS and texts from there; no extra `<script>` or `<link>`
-tags. Keep the version in the URL (`@1.1.0` = the git tag) so an update never changes an app
+tags. Keep the version in the URL (`@1.1.1` = the git tag) so an update never changes an app
 until you change the URL.
 
 > `manifest.json` → `sap.ui5.resourceRoots` only accepts **relative** paths, so an online
@@ -123,6 +123,10 @@ SAPUI5 / OpenUI5 **1.120+** with `sap.m` and `sap.ui.unified`, theme **sap_horiz
 
 ## Changelog
 
+- **1.1.1**: built-in English texts when `messagebundle.properties` can't be loaded
+  (e.g. IIS without a `.properties` MIME type), instead of showing keys like `DPP_TODAY`.
+  To serve translations on IIS, add `<mimeMap fileExtension=".properties" mimeType="text/plain; charset=utf-8" />`
+  to the site's `web.config` (`system.webServer/staticContent`).
 - **1.1.0**: `displayFormat` and `valueFormat` properties (like `sap.m.DatePicker`).
   `pattern` still works as the older name for `displayFormat`.
   **Changed:** `getRange()` now returns `valueFormat`, default `yyyy-MM-dd`

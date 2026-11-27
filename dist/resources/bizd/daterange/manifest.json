@@ -12,7 +12,7 @@
       "fallbackLocale": ""
     },
     "applicationVersion": {
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     "title": "SAPUI5 date / period picker (DatePeriodPicker)",
     "description": "SAPUI5 date / period picker (DatePeriodPicker)",

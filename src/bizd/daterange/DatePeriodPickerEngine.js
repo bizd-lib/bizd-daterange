@@ -38,9 +38,11 @@ sap.ui.define([
     "sap/m/ToggleButton",
     "sap/ui/core/Icon",
     "sap/ui/unified/Calendar",
-    "sap/ui/unified/DateRange"
+    "sap/ui/unified/DateRange",
+    "sap/base/strings/formatMessage"
 ], function (BaseObject, Lib, JSONModel, DateFormat, DynamicDateRange, Popover, HBox, VBox, Text,
-    List, StandardListItem, Toolbar, ToolbarSpacer, Button, ToggleButton, Icon, Calendar, DateRange) {
+    List, StandardListItem, Toolbar, ToolbarSpacer, Button, ToggleButton, Icon, Calendar, DateRange,
+    formatMessage) {
     "use strict";
 
     // Keys are DynamicDateRange operators, so DynamicDateRange.toDates() resolves them.
@@ -54,10 +56,46 @@ sap.ui.define([
     var DEFAULT_CHIPS = ["TODAY", "THISWEEK", "THISMONTH", "LASTMONTH", "THISYEAR"];
     var MODEL = "dpp";
 
+    // Built-in English, used when messagebundle.properties cannot be loaded (e.g. IIS without a
+    // MIME type for .properties answers 404) so the UI never shows raw keys like "DPP_TODAY".
+    // Keep in sync with messagebundle.properties.
+    var DEFAULT_TEXTS = {
+        DPP_TODAY: "Today",
+        DPP_YESTERDAY: "Yesterday",
+        DPP_THISWEEK: "This Week",
+        DPP_LASTWEEK: "Last Week",
+        DPP_THISMONTH: "This Month",
+        DPP_LASTMONTH: "Last Month",
+        DPP_THISQUARTER: "This Quarter",
+        DPP_LASTQUARTER: "Last Quarter",
+        DPP_THISYEAR: "This Year",
+        DPP_LASTYEAR: "Last Year",
+        DPP_PLACEHOLDER: "Any date \u2014 pick a period or a date",
+        DPP_QUICK_SELECT: "Quick select",
+        DPP_HINT: "Click a start date, then an end date. For a single day, click it once and Apply.",
+        DPP_NO_DATE: "No date selected \u2014 all dates",
+        DPP_PICK_END: "{0} \u2013 pick an end date (or Apply for one day)",
+        DPP_CLEAR: "Clear",
+        DPP_CANCEL: "Cancel",
+        DPP_APPLY: "Apply"
+    };
+
     var oBundle;
     function text(sKey, aArgs) {
-        oBundle = oBundle || Lib.getResourceBundleFor("bizd.daterange");
-        return oBundle.getText(sKey, aArgs);
+        var sText;
+        try {
+            oBundle = oBundle || Lib.getResourceBundleFor("bizd.daterange");
+            // 3rd argument: return undefined instead of the key when the text is missing
+            sText = oBundle && oBundle.getText(sKey, aArgs, true);
+        } catch (e) {
+            sText = undefined;
+        }
+        if (sText === undefined || sText === null || sText === sKey) {
+            sText = DEFAULT_TEXTS[sKey] !== undefined
+                ? formatMessage(DEFAULT_TEXTS[sKey], aArgs || [])
+                : sKey;
+        }
+        return sText;
     }
     function presetText(sKey) {
         return PRESET_KEYS.indexOf(sKey) !== -1 ? text("DPP_" + sKey) : "";
@@ -368,6 +406,9 @@ sap.ui.define([
 
     /** Preset keys in display order. */
     Engine.PRESET_KEYS = PRESET_KEYS.slice();
+
+    /** Library text by key (messagebundle, falling back to built-in English). */
+    Engine.text = text;
 
     return Engine;
 });

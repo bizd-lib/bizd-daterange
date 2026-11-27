@@ -139,7 +139,7 @@ sap.ui.define([
         setPlaceholder: function (s) {
             this.setProperty("placeholder", s, true);
             this.getAggregation("_input").setPlaceholder(
-                s || Lib.getResourceBundleFor("bizd.daterange").getText("DPP_PLACEHOLDER"));
+                s || Engine.text("DPP_PLACEHOLDER"));
             return this;
         },
         setInitialPreset: function (s) {

@@ -1,6 +1,6 @@
 {
   "name": "@bizd/daterange",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "SAPUI5 date / period picker (bizd.daterange.DatePeriodPicker): presets + range calendar in one field. Install from npm or load from jsDelivr.",
   "license": "UNLICENSED",
   "keywords": [
