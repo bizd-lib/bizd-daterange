@@ -1,7 +1,7 @@
 {
   "name": "@bizd/daterange",
   "version": "1.1.0",
-  "description": "SAPUI5 date / period picker (bizd.daterange.DatePeriodPicker): presets + range calendar in one field. Load it from jsDelivr.",
+  "description": "SAPUI5 date / period picker (bizd.daterange.DatePeriodPicker): presets + range calendar in one field. Install from npm or load from jsDelivr.",
   "license": "UNLICENSED",
   "keywords": [
     "ui5",
@@ -11,16 +11,25 @@
     "date-range-picker",
     "date-period"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vanna96/bizd-daterange.git"
+  },
+  "files": [
+    "dist/resources/",
+    "src/",
+    "ui5.yaml",
+    "README.md"
+  ],
   "scripts": {
     "start": "ui5 serve -o test-resources/bizd/daterange/DatePeriodPicker.html",
     "build": "ui5 build --clean-dest --dest dist",
     "sync:app": "node scripts/sync-app.js ../Biz-Service-App/webapp"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@ui5/cli": "^3.11.13"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vanna96/bizd-daterange.git"
   }
 }
