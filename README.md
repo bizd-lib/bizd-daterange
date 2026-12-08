@@ -20,7 +20,7 @@ In the app's UI5 bootstrap (`index.html`), add `bizd.daterange` to `resourceroot
     data-sap-ui-theme="sap_horizon"
     data-sap-ui-resourceroots='{
         "my.app": "./",
-        "bizd.daterange": "https://cdn.jsdelivr.net/gh/vanna96/bizd-daterange@1.1.1/dist/resources/bizd/daterange"
+        "bizd.daterange": "https://cdn.jsdelivr.net/gh/bizd-lib/bizd-daterange@1.1.1/dist/resources/bizd/daterange"
     }'
     ...></script>
 ```
@@ -135,8 +135,8 @@ SAPUI5 / OpenUI5 **1.120+** with `sap.m` and `sap.ui.unified`, theme **sap_horiz
 
 ## Develop and release (maintainers)
 
-Repository: https://github.com/vanna96/bizd-daterange. jsDelivr serves it straight from
-the git tags: `https://cdn.jsdelivr.net/gh/vanna96/bizd-daterange@<tag>/<path>`.
+Repository: https://github.com/bizd-lib/bizd-daterange. jsDelivr serves it straight from
+the git tags: `https://cdn.jsdelivr.net/gh/bizd-lib/bizd-daterange@<tag>/<path>`.
 The built files in `dist/resources/` are committed on purpose, because jsDelivr serves
 the repository as it is.
 
@@ -170,7 +170,7 @@ git push && git push --tags
 ```
 
 jsDelivr picks up the new tag within minutes:
-`https://cdn.jsdelivr.net/gh/vanna96/bizd-daterange@1.0.1/dist/resources/bizd/daterange/library.js`.
+`https://cdn.jsdelivr.net/gh/bizd-lib/bizd-daterange@1.0.1/dist/resources/bizd/daterange/library.js`.
 Then, in each app: change the version in the CDN URL and refresh its offline copy:
 
 ```bash
