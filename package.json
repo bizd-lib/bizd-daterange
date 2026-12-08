@@ -13,7 +13,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vanna96/bizd-daterange.git"
+    "url": "git+https://github.com/bizd-lib/bizd-daterange.git"
   },
   "files": [
     "dist/resources/",
